@@ -19,7 +19,7 @@ setuptools.setup(
     },
     packages=setuptools.find_packages(exclude=["docs", "test"]),
     package_data={"biobb_structure_utils": ["py.typed"]},
-    install_requires=["biobb_common==5.3.1", "biobb_structure_checking>=3.15.6"],
+    install_requires=["biobb_common==5.3.1", "biobb_structure_checking>=3.15.6,!=3.16.3,!=3.16.4"],
     python_requires=">=3.11",
     entry_points={
         "console_scripts": [
