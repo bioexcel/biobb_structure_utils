@@ -5,7 +5,7 @@ with open("README.md", "r") as fh:
 
 setuptools.setup(
     name="biobb_structure_utils",
-    version="5.3.0",
+    version="5.4.0",
     author="Biobb developers",
     author_email="pau.andrio@bsc.es",
     description="biobb_structure_utils is the Biobb module collection to perform basic manipulations on 3d structures.",
@@ -19,7 +19,7 @@ setuptools.setup(
     },
     packages=setuptools.find_packages(exclude=["docs", "test"]),
     package_data={"biobb_structure_utils": ["py.typed"]},
-    install_requires=["biobb_common==5.3.1", "biobb_structure_checking>=3.15.6,!=3.16.3,!=3.16.4"],
+    install_requires=["biobb_common==5.4.0", "biobb_structure_checking>=3.15.6,!=3.16.3,!=3.16.4"],
     python_requires=">=3.11",
     entry_points={
         "console_scripts": [

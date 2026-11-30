@@ -2,14 +2,21 @@
 
 ## [Unreleased]
 
+## What's new in version [5.4.0](https://github.com/bioexcel/biobb_structure_utils/releases/tag/v5.4.0)?
+
 ### Changes
 
+* [UPDATE] Update to biobb_common 5.4.0.
 * [FIX] `extract_residues` and `extract_heteroatoms`: a residue that matches more than one entry of the selection is written once; its atoms used to be written once per matching entry.
 * [FIX] `closest_residues`: a water can be a target residue; it failed with a KeyError.
 * [FIX] `extract_residues`, `extract_heteroatoms`, `remove_molecules` and `closest_residues`: the selection dictionaries accept numbers (`{"res_id": 72}`), not only strings; numbers failed with an AttributeError. A plain entry of `heteroatoms` is a res_id, as in the other blocks; it failed with a TypeError.
 * [CHANGE] The same four blocks stop with an error when a selection dictionary has no name, res_id, chain or model, such as a misspelled `resname`. Such an entry used to match every residue: `extract_residues` returned the whole structure and `remove_molecules` removed all of it.
 * [UPDATE] `biobb_structure_checking` 3.16.3 and 3.16.4 are excluded (`>=3.15.6,!=3.16.3,!=3.16.4`): they fail on PDB files with more than one model, so `extract_model` wrote no output.
 * [BREAKING] `gro_lib.gro.Gro`: the methods that no block uses are removed: `rename_atoms`, `rename_residues`, `replace_atom_entry`, `sort_residues`, `copy_residue_entry`, `copy_atoms`, `remove_residue_entry` and `remove_atoms`.
+* [FIX] `extract_residues`, `extract_heteroatoms`, `remove_molecules` and `closest_residues`: residues with an insertion code are matched; they were missing from the output files. A selection gives the code in the res_id (`"62A"`).
+* [FIX] The same four blocks read model numbers of 10 or more whole; only their last digit was read.
+* [FIX] `str_check_add_hydrogens`: `mode: ph` works with a numeric `ph`, such as the default 7.4; it failed with a TypeError.
+* [UPDATE] Python 3.11 to 3.13.
 
 ## What's new in version [5.3.0](https://github.com/bioexcel/biobb_amber/releases/tag/v5.3.0)?
 
