@@ -224,22 +224,6 @@ class Gro:
     # In python, copying an object is often achived by utilizing the copy and deepcopy functions in the copy module.
 
     # -- subtractive operations --
-    def remove_atom_entry(self, i_atom):
-        """
-        remove the i-th atom entry from current gro object
-        """
-        self.num_of_atoms -= 1
-        del self.residue_id[i_atom]
-        del self.residue_name[i_atom]
-        del self.atom_name[i_atom]
-        del self.atom_id[i_atom]
-        del self.x[i_atom]
-        del self.y[i_atom]
-        del self.z[i_atom]
-        del self.v_x[i_atom]
-        del self.v_y[i_atom]
-        del self.v_z[i_atom]
-
     def keep_atom_entries(self, atom_indices):
         """
         keep only the atom entries with the provided indices, in one pass (removing them one by one is quadratic)
@@ -250,14 +234,9 @@ class Gro:
         self.num_of_atoms = len(atom_indices)
 
     def select_atoms(self, regular_expression_pattern):
-        atom_indice_to_be_removed = []
-        for i_atom in range(self.num_of_atoms):
-            if not re.search(regular_expression_pattern, self.atom_name[i_atom]):
-                atom_indice_to_be_removed.append(i_atom)
-
-        num_of_atoms_to_be_removed = len(atom_indice_to_be_removed)
-        for i_atom in range(num_of_atoms_to_be_removed):
-            self.remove_atom_entry(atom_indice_to_be_removed[i_atom] - i_atom)
+        self.keep_atom_entries(
+            [i_atom for i_atom in range(self.num_of_atoms) if re.search(regular_expression_pattern, self.atom_name[i_atom])]
+        )
 
     def remove_residues(self, residue_name_list):
         """
