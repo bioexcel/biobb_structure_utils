@@ -92,40 +92,23 @@ class Gro:
         with open(file_name, "w") as file_id:
             file_id.write("%s\n" % self.system_name)
             file_id.write(" %d\n" % self.num_of_atoms)
-            if self.v_x != []:
-                for i in range(self.num_of_atoms):
-                    file_id.write(
-                        "%5d%-5s%5s%5d%8.3f%8.3f%8.3f%8.4f%8.4f%8.4f\n"
-                        % (
-                            self.residue_id[i],
-                            self.residue_name[i],
-                            self.atom_name[i],
-                            self.atom_id[i],
-                            self.x[i],
-                            self.y[i],
-                            self.z[i],
-                            self.v_x[i],
-                            self.v_y[i],
-                            self.v_z[i],
-                        )
+            has_velocities = self.v_x != []
+            for i in range(self.num_of_atoms):
+                # Zero velocities when the structure has none
+                velocity = (self.v_x[i], self.v_y[i], self.v_z[i]) if has_velocities else (0.0, 0.0, 0.0)
+                file_id.write(
+                    "%5d%-5s%5s%5d%8.3f%8.3f%8.3f%8.4f%8.4f%8.4f\n"
+                    % (
+                        self.residue_id[i],
+                        self.residue_name[i],
+                        self.atom_name[i],
+                        self.atom_id[i],
+                        self.x[i],
+                        self.y[i],
+                        self.z[i],
+                        *velocity,
                     )
-            else:
-                for i in range(self.num_of_atoms):
-                    file_id.write(
-                        "%5d%-5s%5s%5d%8.3f%8.3f%8.3f%8.4f%8.4f%8.4f\n"
-                        % (
-                            self.residue_id[i],
-                            self.residue_name[i],
-                            self.atom_name[i],
-                            self.atom_id[i],
-                            self.x[i],
-                            self.y[i],
-                            self.z[i],
-                            0.0,
-                            0.0,
-                            0.0,
-                        )
-                    )
+                )
 
             # Writting box coordinates
             list(map(lambda box_coord: file_id.write("%10.5f" % box_coord), self.box))
