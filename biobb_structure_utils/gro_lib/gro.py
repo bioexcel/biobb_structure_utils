@@ -178,26 +178,16 @@ class Gro:
 
     def sort_residues2(self, residue_name_list):
         """
-        sort residues in the provided order, attaching other unspecified residues to the end
+        sort residues in the provided order after the other unspecified residues, which keep their order
         """
-        ini_gro = Gro()
         sorted_gro = Gro()
         # copy provided to sorted slice
         for residue_name in residue_name_list:
             sorted_gro.copy_residues(self, [residue_name])
-        # remove provided
+        # remove provided, the unprovided stay first
         self.remove_residues(residue_name_list)
 
-        # copy unprovided to initial slice
-        for i_atom in range(self.num_of_atoms):
-            ini_gro.copy_atom_entry(self, i_atom)
-        # delete unprovided
-        for i_atom in range(self.num_of_atoms):
-            self.remove_atom_entry(0)
-
-        # copy all back from another
-        for i_atom in range(ini_gro.num_of_atoms):
-            self.copy_atom_entry(ini_gro, i_atom)
+        # append the sorted slice
         for i_atom in range(sorted_gro.num_of_atoms):
             self.copy_atom_entry(sorted_gro, i_atom)
 
@@ -250,6 +240,15 @@ class Gro:
         del self.v_y[i_atom]
         del self.v_z[i_atom]
 
+    def keep_atom_entries(self, atom_indices):
+        """
+        keep only the atom entries with the provided indices, in one pass (removing them one by one is quadratic)
+        """
+        for atom_list in (self.residue_id, self.residue_name, self.atom_name, self.atom_id,
+                          self.x, self.y, self.z, self.v_x, self.v_y, self.v_z):
+            atom_list[:] = [atom_list[i_atom] for i_atom in atom_indices]
+        self.num_of_atoms = len(atom_indices)
+
     def select_atoms(self, regular_expression_pattern):
         atom_indice_to_be_removed = []
         for i_atom in range(self.num_of_atoms):
@@ -264,16 +263,8 @@ class Gro:
         """
         remove atoms with the provided residue names
         """
-        atom_indice_to_be_removed = []
-        for i_atom in range(self.num_of_atoms):
-            for residue_name in residue_name_list:
-                if self.residue_name[i_atom] == residue_name:
-                    atom_indice_to_be_removed.append(i_atom)
-                    break
-        num_of_atoms_to_be_removed = len(atom_indice_to_be_removed)
-        for i_atom in range(num_of_atoms_to_be_removed):
-            self.remove_atom_entry(
-                atom_indice_to_be_removed[i_atom] - i_atom
-            )  # shift atom indice to match the shrinkage of atom list
+        self.keep_atom_entries(
+            [i_atom for i_atom in range(self.num_of_atoms) if self.residue_name[i_atom] not in residue_name_list]
+        )
 
     # TODO: may add to copy atoms with the providied atom names and residue names
